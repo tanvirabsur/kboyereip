@@ -5,31 +5,32 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 
-app.use(cors());    
+app.use(cors()); 
+
+const baseurl = `https://www.karenboyerartadvisory.com`
 
 app.get("/", (req, res) => {
     res.send("server is horny");
 });
 
 app.get("/api/data", async (req, res) => {
+    
     try {
 
         let nextUrl =
-            "https://sturgeon-cranberry-5lkj.squarespace.com/field-notes-manual?format=json-pretty";
+            baseurl + "/field-notes-manual?format=json-pretty";
 
         const blogs = [];
 
         while (nextUrl) {
 
             const { data } = await axios.get(nextUrl);
-
-
             blogs.push(...data.items);
 
             if (data.pagination?.nextPage) {
 
                 nextUrl =
-                    "https://sturgeon-cranberry-5lkj.squarespace.com" +
+                    baseurl +
                     data.pagination.nextPageUrl +
                     "&format=json-pretty";
 
